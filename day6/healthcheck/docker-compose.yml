@@ -1,0 +1,43 @@
+version: '3.8'
+services:
+  giropops:
+    image: linuxtips/giropops-senhas:1.0
+    ports:
+      - "5000:5000"
+    networks:
+      - giropops-nt
+    environment:
+      REDIS_HOST: redis
+    volumes:
+      - strigus:/strigus
+    deploy:
+      resources:
+        limits:
+          cpus: '0.5'
+          memory: 256M
+        reservations:
+          cpus: '0.25'
+          memory: 128M
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:5000/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 10s
+  redis:
+    image: redis:alpine
+    networks:
+      - giropops-nt
+    volumes:
+      - strigus:/strigus  
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 10s
+volumes:
+  strigus:
+networks:
+  giropops-nt:
+    driver: bridge

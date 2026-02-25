@@ -1,0 +1,23 @@
+version: '3.8'
+
+services:
+  giropops:
+    image: linuxtips/giropops-senhas:1.0
+    ports:
+      - "5000:5000"
+    networks:
+      - giropops-nt
+    environment:
+      REDIS_HOST: redis
+    restart: unless-stopped
+  redis:
+    image: redis:alpine
+    ports:
+      - "6379:6379"
+    networks:
+      - giropops-nt
+    restart: unless-stopped
+
+networks:
+  giropops-nt:
+    driver: bridge

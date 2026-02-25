@@ -1,0 +1,33 @@
+version: '3.8'
+
+services:
+  giropops:
+    image: linuxtips/giropops-senhas:1.0
+    ports:
+      - "5000:5000"
+    networks:
+      - giropops-nt
+    environment:
+      REDIS_HOST: redis
+    volumes:
+      - strigus:/strigus
+    deploy:
+      resources:
+        limits:
+          cpus: '0.5'
+          memory: 256M
+        reservations:
+          cpus: '0.25'
+          memory: 128M
+
+  redis:
+    image: redis:alpine
+    networks:
+      - giropops-nt
+    volumes:
+      - strigus:/strigus  
+volumes:
+  strigus:
+networks:
+  giropops-nt:
+    driver: bridge

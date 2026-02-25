@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Status Page - Nginx</title>
+
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #0e1117;
+            color: #e5e5e5;
+        }
+
+        header {
+            background: #1f2630;
+            padding: 25px 40px;
+            font-size: 26px;
+            font-weight: bold;
+            color: #00d4ff;
+            text-shadow: 0 0 8px #00d4ff66;
+            border-bottom: 2px solid #00d4ff33;
+        }
+
+        .container {
+            padding: 40px;
+            max-width: 1200px;
+            margin: auto;
+        }
+
+        .card {
+            background: #161b22;
+            padding: 25px;
+            margin-bottom: 20px;
+            border-radius: 14px;
+            border: 1px solid #00d4ff22;
+            transition: 0.3s;
+        }
+
+        .card:hover {
+            transform: scale(1.02);
+            border-color: #00d4ff55;
+            box-shadow: 0 0 18px #00d4ff33;
+        }
+
+        .title {
+            font-size: 22px;
+            margin-bottom: 12px;
+            color: #00d4ff;
+        }
+
+        .info {
+            font-size: 16px;
+            line-height: 1.5;
+        }
+
+        footer {
+            text-align: center;
+            padding: 20px;
+            font-size: 14px;
+            opacity: 0.6;
+        }
+    </style>
+</head>
+
+<body>
+    <header>🚀 Welcome — Custom Nginx Index</header>
+
+    <div class="container">
+
+        <div class="card">
+            <div class="title">🔧 Servidor Nginx Operacional</div>
+            <div class="info">
+                Esta é uma página inicial customizada hospedada no seu servidor Nginx.
+                <br>
+                Edite este arquivo em: <code>/var/www/html/index.html</code>
+            </div>
+        </div>
+
+        <div class="card">
+            <div class="title">📡 Endpoints Disponíveis</div>
+            <div class="info">
+                • <b>/health</b> — Healthcheck<br>
+                • <b>/metrics</b> — Métricas Prometheus (caso exista)<br>
+                • <b>/status</b> — Status do Nginx (stub_status)
+            </div>
+        </div>
+
+    </div>
+
+    <footer>© 2025 — Custom Nginx Page</footer>
+</body>
+</html>

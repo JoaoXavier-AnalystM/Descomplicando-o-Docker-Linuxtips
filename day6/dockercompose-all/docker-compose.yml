@@ -1,0 +1,71 @@
+version: '4.0'
+services:
+  giropops:
+    image: linuxtips/giropops-senhas:1.0
+    container_name: giropops-app
+    ports:
+      - "5000:5000"
+    networks:
+      - giropops-nt
+    environment:
+      REDIS_HOST: redis
+    volumes:
+      - type: volume
+        source: strigus
+        target: /strigus
+    depends_on:
+      - redis
+    deploy:
+      replicas: 1
+      labels:
+        io.linuxtips.descricao: "Servico de gerenciamento de senhas Giropops"
+        io.linuxtips.versao: "1.0"
+        io.linuxtips.autor: "LinuxTips"
+        io.linuxtips.manutencao: "JX"
+      update_config:
+        parallelism: 1
+        delay: 10s
+      resources:
+        limits:
+          cpus: '0.5'
+          memory: 256M
+        reservations:
+          cpus: '0.25'
+          memory: 128M
+      restart_policy:
+        condition: on-failure
+        delay: 5s
+        max_attempts: 3
+    
+  redis:
+    image: redis:alpine
+    container_name: redis-db
+    command: redis-server --appendonly yes
+    networks:
+      - giropops-nt
+    volumes:
+      - type: volume
+        source: strigus
+        target: /strigus  
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 10s
+    labels:
+      io.linuxtips.descricao: "Servico de banco de dados Redis"
+      io.linuxtips.versao: "alpine"
+      io.linuxtips.autor: "LinuxTips"
+      io.linuxtips.manutencao: "JX"
+    environment:
+      - name=value
+networks:
+  giropops-nt:
+    driver: bridge
+    labels:
+      io.linuxtips.descricao: "Rede bridge para o servico Giropops"
+      io.linuxtips.autor: "LinuxTips"
+      io.linuxtips.manutencao: "JX"
+volumes:
+  strigus:
